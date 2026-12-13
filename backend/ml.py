@@ -34,3 +34,4 @@ def severity(img):
     pct = round(100 * (n - int(green.sum())) / n, 1)
     return {"percent": pct, "band": "minimal" if pct < 5 else "low" if pct < 20 else "moderate" if pct < 50 else "high",
             "method": "HSV colour-threshold heuristic (not ML)"}
+from severity import estimate as severity

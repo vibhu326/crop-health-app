@@ -1,9 +1,9 @@
 """Fine-tune MobileNetV3-small on an ImageFolder dataset (e.g. PlantVillage).
 Usage:  python training/train.py --data data/PlantVillage --epochs 5
 Writes backend/models/crop_model.pt and prints validation accuracy per epoch."""
-import argparse, os, torch, torch.nn as nn
-from torch.utils.data import DataLoader, Subset, random_split
-from torchvision import datasets, models, transforms
+import argparse, os, torch, torch.nn as nn # type: ignore
+from torch.utils.data import DataLoader, Subset, random_split # type: ignore
+from torchvision import datasets, models, transforms # type: ignore
 here = os.path.dirname(os.path.abspath(__file__))
 a = argparse.ArgumentParser(); a.add_argument("--data", required=True); a.add_argument("--epochs", type=int, default=5)
 a.add_argument("--out", default=os.path.join(here, "..", "backend", "models", "crop_model.pt")); a = a.parse_args()

@@ -23,3 +23,10 @@ def group(label):
     if any(w in l for w in ("blight", "spot", "rust", "mildew", "mold", "scab", "rot", "scorch")): return "fungal"
     return "default"
 def advice(label): g = group(label); return {"group": g, "steps": G[g], "note": NOTE}
+from disease_advice import specific
+_old_advice = advice
+def advice(label):
+    a = _old_advice(label)
+    sp = specific(label) if a["group"] != "healthy" else None
+    if sp: a["steps"] = sp["steps"]; a["urgent"] = sp["urgent"]
+    return a
